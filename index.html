@@ -11,7 +11,7 @@
 <body>
   <header class="site-header">
     <a class="brand" href="./"><span class="brand-mark">K</span><span>KYU-JOU<small>EVENT GOODS EXCHANGE</small></span></a>
-    <nav><a href="#search">交換を探す</a><a href="#posts">募集一覧</a><button id="accountButton" class="button button-outline">ログイン / 登録</button></nav>
+    <nav><a href="./events.html">イベント</a><a href="#search">交換を探す</a><a href="#posts">募集一覧</a><button id="accountButton" class="button button-outline">ログイン / 登録</button></nav>
   </header>
   <main>
     <section class="hero">
@@ -33,7 +33,7 @@
       </div>
     </section>
 
-    <section class="posts-section" id="posts">
+    <section class="events-section" id="events"><div class="section-heading"><div><span class="eyebrow">EVENT DIRECTORY</span><h2>イベントから探す</h2></div><a class="button button-outline" href="./events.html">イベント一覧・登録 →</a></div><div id="eventList" class="event-grid"><div class="empty-state">イベントを読み込んでいます…</div></div></section>\n\n    <section class="posts-section" id="posts">
       <div class="section-heading"><div><span class="eyebrow">OPEN TRADES</span><h2>新着の求譲投稿</h2></div><div class="heading-actions"><button id="myPostsButton" class="button button-outline">自分の投稿</button><button id="postButton" class="button button-primary">＋ 募集を投稿</button></div></div>
       <div id="postList" class="post-grid"><div class="empty-state">投稿を読み込んでいます…</div></div>
       <p id="resultCount" class="result-count"></p>
@@ -55,6 +55,6 @@
     </form>
   </div></dialog>
   <dialog id="detailDialog" class="dialog dialog-wide"><form method="dialog" class="dialog-close"><button aria-label="閉じる">×</button></form><div id="detailContent" class="dialog-inner"></div></dialog>
-  <script src="./app.js"></script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
