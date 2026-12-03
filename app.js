@@ -1,4 +1,4 @@
-const API_BASE = "https://YOUR-WORKER.your-subdomain.workers.dev";
+const API_BASE = "https://event-kyu-jou-api.mrtsuritetsu.workers.dev";
 const $ = (s) => document.querySelector(s);
 const state = { token: localStorage.getItem("kyujou_token") || "", user: null, posts: [], events: [], authMode: "login", myPostsOnly: false };
 const esc = (v="") => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
