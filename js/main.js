@@ -1,4 +1,4 @@
-import { $, } from "./api.js";
+import { $ } from "./api.js";
 import { loadMe, initAuth } from "./auth.js";
 import { loadEvents, fillEventSelect, renderEventCards } from "./events.js";
 import { initPosts, loadPosts } from "./posts.js";
