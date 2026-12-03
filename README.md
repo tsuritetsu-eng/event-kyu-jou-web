@@ -5,7 +5,7 @@
 ## 構成
 - フロントエンド: HTML / CSS / JavaScript（GitHub Pages）
 - API: Cloudflare Workers
-- DB: Cloudflare D1
+- DB: Cloudflare D1（APAC）
 - 認証: メールアドレス + パスワード（PBKDF2-SHA-256、署名付きセッショントークン）
 
 ## 実装済みの初期機能
@@ -18,46 +18,33 @@
 - 自分の投稿の絞り込み・編集・削除・募集終了・再開
 - スマートフォン向けレイアウト
 
-## Cloudflare の初期設定
+## デプロイ状況
+- D1 データベース `event-kyu-jou` は作成済みで、テーブル・インデックスを適用済みです。
+- Worker `event-kyu-jou-api` はデプロイ済みです。
+- API URL: https://event-kyu-jou-api.mrtsuritetsu.workers.dev
+- JWT_SECRET は Cloudflare Worker Secret として設定済みです（値はリポジトリに保存していません）。
+- フロントエンドは上記 API URL に接続する設定です。
 
-### 1. D1 データベースを作成
-Cloudflare ダッシュボードの Workers & Pages → D1 SQL Database から `event-kyu-jou` を作成し、Database ID を控えます。
+## GitHub Pages の有効化
+GitHub リポジトリの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択してください。
+`.github/workflows/pages.yml` を追加済みなので、設定後は `main` ブランチへの push ごとに自動デプロイされます。
 
-### 2. D1 スキーマを適用
-Cloudflare の D1 Console で `worker/schema.sql` の内容を実行します。
+公開予定URL: https://tsuritetsu-eng.github.io/event-kyu-jou-web/
 
-### 3. Worker をデプロイ
-リポジトリを clone し、Cloudflare にログインしたうえで:
+## Worker の更新
+Worker のソースは `worker/src/index.js` です。更新する場合は、リポジトリを clone して:
 
 ```bash
 cd worker
 npx wrangler login
-npx wrangler secret put JWT_SECRET
-# 32文字以上のランダムな秘密値を入力
-# wrangler.toml の database_id を作成した D1 の ID に置換
 npx wrangler deploy
 ```
 
-デプロイ後に表示される Worker URL を控えます。
+`JWT_SECRET` は Worker Secret として設定済みです。再設定が必要な場合は `npx wrangler secret put JWT_SECRET` を使ってください。秘密値を GitHub にコミットしないでください。
 
-### 4. フロントエンドの API URL を設定
-ルートの `app.js` 冒頭にある `API_BASE` を、デプロイされた Worker URL に変更して commit/push します。
-
-```js
-const API_BASE = "https://実際のWorker名.アカウント名.workers.dev";
-```
-
-### 5. GitHub Pages を有効化
-GitHub リポジトリの Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/(root)` を選択します。
-公開URL: https://tsuritetsu-eng.github.io/event-kyu-jou-web/
-
-## セキュリティ・運用メモ
+## セキュリティ・今後の改善
 - D1 に保存するパスワードは平文ではなく PBKDF2 のハッシュです。
-- JWT_SECRET は Worker Secret として設定し、GitHub に絶対にコミットしないでください。
-- CORS の ALLOWED_ORIGIN は実際の GitHub Pages のオリジンだけを許可してください。
 - メールアドレスはログイン用で、公開画面には表示しません。
-- 現在の初期版はメールアドレス確認・パスワード再設定・問い合わせ用DM・画像ファイルアップロード・高度な不正利用対策を未実装です。一般公開前に、レート制限・メール確認・問い合わせ機能などを追加してください。
+- 現在の初期版はメールアドレス確認・パスワード再設定・問い合わせ用DM・画像ファイルアップロード・レート制限・高度な不正利用対策を未実装です。一般公開前に追加してください。
+- 画像は現時点ではHTTPS画像URLの登録方式です。ファイルを直接アップロードする機能は未実装です。
 - 交換は人目のある会場内で行い、住所・電話番号・学校名などの個人情報を投稿しないでください。
-
-## ローカル確認
-静的ファイルは任意のローカルHTTPサーバーで表示できます。APIを使うには Worker と D1 の設定が必要です。
