@@ -46,8 +46,7 @@
 
   <dialog id="postDialog" class="dialog dialog-wide"><form method="dialog" class="dialog-close"><button aria-label="閉じる">×</button></form><div class="dialog-inner"><span class="eyebrow">CREATE YOUR TRADE</span><h2>求譲を投稿する</h2><p class="muted">交換したいイベントと、求・譲のアイテムを入力してください。</p>
     <form id="postForm" class="form-stack">
-      <label>イベント名<input id="postEvent" required maxlength="120" placeholder="例：○○ LIVE TOUR 2026"></label>
-      <div class="form-row"><label>開催日<input id="postDate" type="date"></label><label>会場<input id="postVenue" maxlength="120" placeholder="例：○○ホール"></label></div>
+      <label>イベント<select id="postEventId" required><option value="">イベントを選択してください</option></select><small><a href="./events.html">イベントが未登録の場合はこちらから登録</a></small></label>
       <div class="trade-columns"><div class="trade-input want"><h3>求 <small>欲しいグッズ</small></h3><div id="wantItems"></div><button type="button" class="add-item" data-target="wantItems">＋ 求を追加</button></div><div class="trade-input offer"><h3>譲 <small>譲れるグッズ</small></h3><div id="offerItems"></div><button type="button" class="add-item" data-target="offerItems">＋ 譲を追加</button></div></div>
       <div class="form-row"><label>交換場所<input id="postPlace" required maxlength="160" placeholder="例：会場正面入口付近"></label><label>交換時間<input id="postTime" maxlength="100" placeholder="例：開演前 14:00〜15:00"></label></div>
       <label>備考<textarea id="postNote" rows="3" maxlength="500" placeholder="交換条件など（任意）"></textarea></label>
