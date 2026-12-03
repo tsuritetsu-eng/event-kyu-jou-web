@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS events (
   event_date TEXT NOT NULL DEFAULT '',
   venue TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  created_by TEXT REFERENCES users(id),
+  description TEXT NOT NULL DEFAULT '',
   UNIQUE(name, event_date, venue)
 );
 
@@ -35,3 +37,4 @@ CREATE INDEX IF NOT EXISTS idx_posts_status_created ON posts(status, created_at 
 CREATE INDEX IF NOT EXISTS idx_posts_user ON posts(user_id);
 CREATE INDEX IF NOT EXISTS idx_posts_event ON posts(event_id);
 CREATE INDEX IF NOT EXISTS idx_events_name ON events(name);
+CREATE INDEX IF NOT EXISTS idx_events_date ON events(event_date);
