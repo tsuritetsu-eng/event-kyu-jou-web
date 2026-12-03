@@ -5,7 +5,7 @@ compatibility_date = "2026-12-03"
 [[d1_databases]]
 binding = "DB"
 database_name = "event-kyu-jou"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "8c8a1e75-81d3-48d3-86ed-ff9fd79d26b6"
 
 [vars]
 ALLOWED_ORIGIN = "https://tsuritetsu-eng.github.io"
