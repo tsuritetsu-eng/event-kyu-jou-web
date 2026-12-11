@@ -6,7 +6,7 @@
 - フロントエンド: HTML / CSS / JavaScript ES Modules（GitHub Pages）
 - API: Cloudflare Workers
 - DB: Cloudflare D1（APAC）
-- 認証: メールアドレス + パスワード（PBKDF2-SHA-256、署名付きセッショントークン）
+- 認証: Google Identity Services（Google ID tokenをWorkerで検証）+ メールアドレス/パスワード（PBKDF2-SHA-256、署名付きセッショントークン）
 
 ## 画面
 - `index.html`: ホーム・グッズ検索・新着求譲投稿
@@ -23,7 +23,8 @@
 - `js/event-page.js`: イベント詳細画面
 
 ## 主な機能
-- アカウント登録・ログイン
+- Googleアカウントでログイン・会員登録（既存メールアカウントへの安全な紐づけ）
+- メールアドレス・パスワードでの登録・ログインも継続利用可能
 - ユーザーによるイベント登録・編集・削除（投稿が紐づいたイベントは削除不可）
 - イベントごとの求譲投稿一覧
 - 求・譲アイテムをそれぞれ複数登録（各最大12件）
@@ -38,7 +39,7 @@
 - D1 データベース: `event-kyu-jou`
 - Worker: `event-kyu-jou-api`
 - API URL: https://event-kyu-jou-api.mrtsuritetsu.workers.dev
-- JWT_SECRET は Cloudflare Worker Secret に保存し、GitHubには保存しません。
+- JWT_SECRET は Cloudflare Worker Secret に保存し、GitHubには保存しません。Googleログインには Worker 変数 `GOOGLE_CLIENT_ID` と `js/config.js` の公開クライアントID設定が必要です。
 
 既存D1には `worker/migrations/0002_event_management.sql` の変更（イベント作成者・説明列）を適用済みです。新規DBを作る場合は `worker/schema.sql` を実行してください。
 

@@ -42,7 +42,7 @@
   </main>
   <footer><a class="brand" href="./"><span class="brand-mark">K</span><span>KYU-JOU<small>EVENT GOODS EXCHANGE</small></span></a><p>イベントをもっと楽しくする、グッズ交換掲示板。</p><small>安全のため、交換は人目のある場所で行い、住所・電話番号などの個人情報は投稿しないでください。</small></footer>
 
-  <dialog id="authDialog" class="dialog"><form method="dialog" class="dialog-close"><button aria-label="閉じる">×</button></form><div class="dialog-inner"><span class="eyebrow">YOUR ACCOUNT</span><h2 id="authTitle">ログイン</h2><p class="muted">アカウントを作成すると、自分の投稿を管理できます。</p><form id="authForm" class="form-stack"><label>メールアドレス<input type="email" id="authEmail" autocomplete="email" required maxlength="254"></label><label>パスワード<input type="password" id="authPassword" autocomplete="current-password" required minlength="10" maxlength="128"><small>10文字以上を設定してください。</small></label><button class="button button-primary" id="authSubmit">ログイン</button></form><p id="authMessage" class="form-message"></p><button id="toggleAuth" class="text-button">アカウントを新規作成する</button></div></dialog>
+  <dialog id="authDialog" class="dialog"><form method="dialog" class="dialog-close"><button aria-label="閉じる">×</button></form><div class="dialog-inner"><span class="eyebrow">YOUR ACCOUNT</span><h2 id="authTitle">ログイン</h2><p class="muted">アカウントを作成すると、自分の投稿を管理できます。</p><div id="googleLoginArea" class="google-login-area"><div id="googleButton"></div><p class="auth-divider">またはメールアドレスで</p></div><form id="authForm" class="form-stack"><label>メールアドレス<input type="email" id="authEmail" autocomplete="email" required maxlength="254"></label><label>パスワード<input type="password" id="authPassword" autocomplete="current-password" required minlength="10" maxlength="128"><small>10文字以上を設定してください。</small></label><button class="button button-primary" id="authSubmit">ログイン</button></form><p id="authMessage" class="form-message"></p><button id="toggleAuth" class="text-button">アカウントを新規作成する</button></div></dialog>
 
   <dialog id="postDialog" class="dialog dialog-wide"><form method="dialog" class="dialog-close"><button aria-label="閉じる">×</button></form><div class="dialog-inner"><span class="eyebrow">CREATE YOUR TRADE</span><h2>求譲を投稿する</h2><p class="muted">交換したいイベントと、求・譲のアイテムを入力してください。</p>
     <form id="postForm" class="form-stack">
@@ -54,6 +54,7 @@
     </form>
   </div></dialog>
   <dialog id="detailDialog" class="dialog dialog-wide"><form method="dialog" class="dialog-close"><button aria-label="閉じる">×</button></form><div id="detailContent" class="dialog-inner"></div></dialog>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>
