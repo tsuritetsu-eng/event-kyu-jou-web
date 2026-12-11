@@ -18,10 +18,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive
+        run: |
+          curl --fail --location --silent --show-error https://api.github.com/repos/tsuritetsu-eng/event-kyu-jou-web/tarball/refs/heads/main -o source.tar.gz
+          mkdir site
+          tar -xzf source.tar.gz --strip-components=1 -C site
       - name: Verify API health
         run: curl --fail --silent --show-error https://event-kyu-jou-api.mrtsuritetsu.workers.dev/api/health | grep -q '"crypto":true'
       - name: Configure Pages
@@ -29,7 +30,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
   deploy:
     environment:
       name: github-pages
